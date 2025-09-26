@@ -1,0 +1,74 @@
+<nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px;">
+  <a routerLink="/" routerLinkActive="active">🏠 Accueil</a>
+
+  <div style="display: flex; gap: 30px;">
+    <button *ngIf="isAdmin()" (click)="openAdminPanel()" 
+      style="border: none; border-radius: 6px; padding: 10px 20px; cursor: pointer; font-size: 18px; background-color: rgb(67, 172, 67);">
+      Liste des Produits
+    </button>
+    <button *ngIf="isAdmin()" (click)="openAdminPanel2()" 
+      style="border: none; border-radius: 6px; padding: 10px 20px; cursor: pointer; font-size: 18px; background-color: rgb(85, 114, 85);">
+      Liste des commandes
+    </button>
+  </div>
+</nav>
+
+<div class="wallet-container">
+  <h2 class="wallet-title">💼 Mon Portefeuille</h2>
+
+  <div class="wallet-cards">
+    <div class="card">
+  <h4>Total général</h4>
+  <p class="amount">{{ totalFiltre | currency:'TND':'symbol':'1.2-2' }}</p>
+</div>
+
+<div class="card">
+  <h4>Nombre de commandes</h4>
+  <p class="amount">{{ commandesFiltrees.length }}</p>
+</div>
+
+  </div>
+
+  <div class="transactions">
+    <h3>💳 Historique des Transactions</h3>
+<label for="searchType">🔍 Type de recherche :</label>
+<select id="searchType" [(ngModel)]="searchType" style="margin-left: 10px; padding: 5px;">
+  <option value="mois">Par Mois</option>
+  <option value="jour">Par Jour</option>
+</select>
+
+<label for="dateRecherche" style="margin-left: 20px;">🔍 Date :</label>
+<input
+  id="dateRecherche"
+  [type]="searchType === 'mois' ? 'month' : 'date'"
+  [(ngModel)]="dateRecherche"
+  style="padding: 5px 10px; font-size: 16px;"
+/>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Adresse</th>
+          <th>Téléphone</th>
+          <th>Ville</th>
+          <th>Livraison</th>
+          <th>Total</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+    <tbody>
+  <tr *ngFor="let c of commandesFiltrees">
+      <td>{{ c.adresse }}</td>
+      <td>{{ c.telephone }}</td>
+      <td>{{ c.ville }}</td>
+      <td>{{ c.livraison }}</td>
+      <td>{{ c.total | currency:'TND':'symbol':'1.2-2' }}</td>
+      <td>{{ c.dateCommande | date:'short' }}</td>
+    </tr>
+
+</tbody>
+
+
+    </table>
+  </div>
+</div>

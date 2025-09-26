@@ -1,0 +1,32 @@
+<header class="header">
+  <div class="container">
+    <h1>🔐 Connexion</h1>
+  </div>
+</header>
+
+<main class="main-content">
+  <div class="container form-container">
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+      <label>Email</label>
+      <input type="email" name="email" [(ngModel)]="credentials.email" required>
+
+      <label>Mot de passe</label>
+      <input type="password" name="password" [(ngModel)]="credentials.password" required>
+
+      <button type="submit">Se connecter</button>
+
+      <p *ngIf="loginFailed" class="error">Email ou mot de passe incorrect</p>
+
+      <!-- Lien vers la page d'inscription -->
+      <div class="center-link">
+        <p>Vous n'avez pas de compte ? <a routerLink="/users">S'inscrire</a></p>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 Ma Boutique. Tous droits réservés.</p>
+  </div>
+</footer>

@@ -1,0 +1,108 @@
+<nav style="display: flex; gap: 100px; align-items: center; padding: 20px;">
+  <a routerLink="/" routerLinkActive="active">🏠 Accueil</a>
+  <a href="/portfeuille">💼 Mon Portefeuille</a>
+</nav>
+<div style="text-align: right; margin: 20px;">
+<button  (click)="navigate(['/commandes'])"
+  style="border: none; border-radius: 6px; padding: 10px 20px; cursor: pointer; font-size: 18px; background-color: rgb(51, 176, 51);">
+  Liste des commandes
+</button>
+</div>
+<div class="container">
+  <h2>📦 Liste des Produits</h2>
+  <div class="header-actions">
+  <button (click)="openAddModal()" class="btn-add">
+    + Ajouter un produit
+  </button>
+
+  <input
+    type="text"
+    placeholder="Rechercher"
+    [(ngModel)]="searchTerm"
+    class="search-input"
+  />
+</div>
+<div class="product-table-container">
+  <table>
+    <thead>
+      <tr>
+        <th class="sticky-col"></th>
+
+        <th >libellé</th>
+        <th>Description</th>
+        <th>Prix (TND)</th>
+        <th>Stock</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of filteredProducts(); index as i">
+        <td >{{ i + 1 }}</td>
+
+        <td >{{ p.name }}</td>
+        <td>{{ p.description }}</td>
+        <td>{{ p.price }}</td>
+        <td>{{ p.quantity }}</td>
+        <td>
+          <button class="edit" (click)="editProduct(p)">Modifier</button>
+          <button class="delete" (click)="deleteProduct(p.id)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div id="popup" style="
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f44336;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  z-index: 1000;
+  font-size: 18px;
+">
+  La quantité ne peut pas être négative.
+</div>
+
+<div class="modal" *ngIf="showEditModal">
+  <div class="modal-content">
+    <h3>{{ isEditMode ? 'Modifier le produit' : 'Ajouter un produit' }}</h3>
+    <form (ngSubmit)="isEditMode ? updateProduct() : addProduct()">
+
+      <label for="name">libellé</label>
+      <input [(ngModel)]="selectedProduct.name" name="name" id="name" required>
+
+      <label for="description">Description</label>
+      <input [(ngModel)]="selectedProduct.description" name="description" id="description" required>
+
+      <label for="price">Prix</label>
+      <input [(ngModel)]="selectedProduct.price" name="price" id="price" type="number">
+
+      <label for="quantity">Quantité</label>
+      <input [(ngModel)]="selectedProduct.quantity" name="quantity" id="quantity" type="number">
+
+      <!-- حقل رفع الصورة -->
+      <label for="image">Image</label>
+      <input type="file" id="image" (change)="onFileSelected($event)" accept="image/*" />
+
+      <!-- عرض معاينة الصورة اذا موجودة -->
+      <div *ngIf="selectedProduct.image" style="margin-top:10px;">
+        <p>Aperçu image :</p>
+        <img [src]="'data:image/png;base64,' + selectedProduct.image" alt="Image produit" width="150" />
+      </div>
+
+      <div class="modal-actions" style="margin-top: 15px;">
+        <button type="submit">💾 Enregistrer</button>
+        <button type="button" (click)="closeModal()">❌ Annuler</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+

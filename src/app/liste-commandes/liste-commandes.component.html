@@ -1,0 +1,104 @@
+<nav style="display: flex; gap: 100px; align-items: center; padding: 20px;">
+  <a routerLink="/" routerLinkActive="active">🏠 Accueil</a>
+  <a href="/portfeuille">💼 Mon Portefeuille</a>
+</nav>
+
+<div style="text-align: right; margin: 20px;">
+<button  (click)="navigate(['/liste-produits'])"
+  style="border: none; border-radius: 6px; padding: 10px 20px; cursor: pointer; font-size: 18px; background-color: rgb(51, 176, 51);">
+  Liste des produits
+</button>
+
+<div class="container">
+  <h2>📋 Liste des Commandes</h2>
+<div style="margin-bottom: 15px;">
+  <label for="searchType">🔍 Type de recherche :</label>
+  <select id="searchType" [(ngModel)]="searchType" style="margin-left: 10px; padding: 5px;">
+    <option value="mois">Par Mois</option>
+    <option value="jour">Par Jour</option>
+  </select>
+
+  <label for="dateRecherche" style="margin-left: 20px;">🔍 Date :</label>
+  <input
+    id="dateRecherche"
+    [type]="searchType === 'mois' ? 'month' : 'date'"
+    [(ngModel)]="dateRecherche"
+    style="padding: 5px 10px; font-size: 16px;"
+  />
+</div>
+  <div class="product-table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>numero commande</th>
+       
+          <th>Ville</th>
+          <th>Total</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+    <tr *ngFor="let commande of commandesFiltrees">
+          <td>{{ commande.id }}</td>
+          
+          <td>{{ commande.ville }}</td>
+          <td>{{ commande.total | currency }}</td>
+          <td>{{ commande.dateCommande | date:'dd/MM/yyyy' }}</td>
+          <td>
+            <button class="edit" (click)="openDetails(commande)">📄 Détails</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" *ngIf="selectedCommande">
+  <div class="modal-content">
+        <span class="close-button" (click)="selectedCommande = null">❌</span>
+    
+    <h3>Commande #{{ selectedCommande.id }}</h3>
+
+    <p><strong>Adresse:</strong> {{ selectedCommande.adresse }}</p>
+    <p><strong>Ville:</strong> {{ selectedCommande.ville }}</p>
+    <p><strong>Téléphone:</strong> {{ selectedCommande.telephone }}</p>
+    <p><strong>Livraison:</strong> {{ selectedCommande.livraison }}</p>
+    <p><strong>Paiement:</strong> {{ selectedCommande.paiement }}</p>
+    <p><strong>Total:</strong> {{ selectedCommande.total | currency }}</p>
+    <p><strong>Date:</strong> {{ selectedCommande.dateCommande | date:'dd/MM/yyyy' }}</p>
+
+<h4>🛒 Produits :</h4>
+
+
+
+<div style="max-height: 200px; overflow-y: auto; border: 1px solid #ccc; border-radius: 8px; padding: 10px;">
+  <table style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th style="text-align: left; padding: 5px;">Produit</th>
+        <th style="text-align: left; padding: 5px;">Quantité</th>
+        <th style="text-align: left; padding: 5px;">Prix unitaire</th>
+        <th style="text-align: left; padding: 5px;">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let d of selectedCommande?.detailCommandes">
+  <td>{{ d.nom }}</td>
+  <td>{{ d.quantite }}</td>
+  <td>{{ d.prixUnitaire | currency:'TND':'symbol':'1.2-2' }}</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+
+
+
+
+
+
+    
+  </div>
+</div>

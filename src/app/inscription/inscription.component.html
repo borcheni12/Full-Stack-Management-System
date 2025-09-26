@@ -1,0 +1,41 @@
+<header class="header">
+  <div class="container">
+    <h1>👤 Inscription</h1>
+  </div>
+</header>
+
+<div class="notification success" *ngIf="showSuccess">
+  ✅ Inscription réussie !
+</div>
+
+<main class="main-content">
+  <div class="container form-container">
+    <form (ngSubmit)="onSubmit()" #form="ngForm">
+      <label>Nom complet</label>
+      <input type="text" name="name" [(ngModel)]="user.name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" [(ngModel)]="user.email" required>
+
+      <label>Mot de passe</label>
+      <input type="password" name="password" [(ngModel)]="user.password" required>
+
+      <!-- Bouton centré -->
+<div class="form-actions">
+  <button type="submit">S'inscrire</button>
+</div>
+
+    </form>
+
+    <!-- 🔁 Lien pour accéder à la connexion -->
+    <div class="switch-link">
+      <p>Déjà un compte ? <a routerLink="/connexion">Se connecter</a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 Ma Boutique. Tous droits réservés.</p>
+  </div>
+</footer>

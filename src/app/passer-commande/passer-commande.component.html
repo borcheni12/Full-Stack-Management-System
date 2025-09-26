@@ -1,0 +1,132 @@
+<header>
+  <h1>Passer votre commande</h1>
+</header>
+<div style="margin-left: 60px; margin-top: 50px; border: 1px solid ; border-radius: 5px; padding: 10px; max-width: 400px; border: 1px solid #ddd; background-color: #f9f9f9;">
+<div>Client : <strong>{{ username }}</strong></div>
+    <div>Date : <strong>{{ currentDate | date:'dd/MM/yyyy' }}</strong></div>
+    </div>
+<div class="panier-summary">
+
+    
+    <h3>🛒 Votre panier</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Quantité</th>
+          <th>Prix unitaire</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of panierItems; let i = index">
+  <td>{{ item.product.name }}</td>
+  <td>
+    <button (click)="decreaseQuantity(i)">-</button>
+{{ item.quantity }}
+<button (click)="increaseQuantity(i)">+</button>
+
+  </td>
+  <td>{{ item.product.price | currency:'TND':'symbol':'1.2-2' }}</td>
+  <td>{{ (item.quantity * item.product.price) | currency:'TND':'symbol':'1.2-2' }}</td>
+   <td>
+    <button (click)="removeProduct(i)" class="remove-btn">Supprimer</button>
+  </td>
+</tr>
+
+        
+      </tbody>
+    </table>
+    <h4>Total: {{ getTotalPanier() | currency:'TND':'symbol':'1.2-2' }}</h4>
+  </div>
+<div class="popup-backdrop" *ngIf="popupVisible">
+  <div class="popup">
+    <h2>✅ Commande confirmée !</h2>
+    <p>Votre colis est en cours de traitement. Nous vous contacterons dans un délai de 48 heures.</p>
+    <p><strong>Prix total :</strong> {{ totalCommande | currency:'TND':'symbol':'1.2-2' }}</p>
+    <button (click)="fermerPopup()">Fermer</button>
+  </div>
+</div>
+
+
+<form [formGroup]="commandeForm" (ngSubmit)="onSubmit()" class="commande-form">
+  
+  <div class="form-group">
+    <label for="adresse">Adresse</label>
+    <input id="adresse" formControlName="adresse" placeholder="Votre adresse complète" />
+    <small *ngIf="commandeForm.get('adresse')?.invalid && commandeForm.get('adresse')?.touched" class="error">
+      Adresse obligatoire (min 5 caractères)
+    </small>
+  </div>
+
+  <div class="form-group">
+    <label for="telephone">Numéro de téléphone</label>
+    <input id="telephone" formControlName="telephone" placeholder="+216 ..." />
+    <small *ngIf="commandeForm.get('telephone')?.invalid && commandeForm.get('telephone')?.touched" class="error">
+      Numéro valide requis (ex : +21612345678)
+    </small>
+  </div>
+
+  <!-- Nouveau champ Ville -->
+  <div class="form-group">
+    <label for="ville">Ville</label>
+    <input id="ville" formControlName="ville" placeholder="Votre ville" />
+    <small *ngIf="commandeForm.get('ville')?.invalid && commandeForm.get('ville')?.touched" class="error">
+      Ville obligatoire
+    </small>
+  </div>
+
+  <div class="form-group">
+    <label>Mode de livraison</label>
+    <label>
+      <input type="radio" formControlName="livraison" value="domicile" />
+      Livraison à domicile + 7 dt
+    </label>
+    <label>
+      <input type="radio" formControlName="livraison" value="local" />
+      Retrait au local
+    </label>
+  </div>
+
+  <div class="form-group" *ngIf="commandeForm.get('livraison')?.value === 'domicile'">
+    <label>Moyen de paiement</label>
+    <label>
+      <input type="radio" formControlName="paiement" value="D17" />
+      Carte D17
+    </label>
+    <label>
+      <input type="radio" formControlName="paiement" value="Visa" />
+      Visa
+    </label>
+    <label>
+      <input type="radio" formControlName="paiement" value="MasterCard" />
+      MasterCard
+    </label>
+    <small *ngIf="commandeForm.get('paiement')?.invalid && commandeForm.get('paiement')?.touched" class="error">
+      Choisissez un moyen de paiement
+    </small>
+  </div>
+  <div class="info-p" *ngIf="commandeForm.get('livraison')?.value === 'domicile'">
+  <label for="numeroCarte">Numéro de carte</label>
+  <input id="numeroCarte" formControlName="numeroCarte" maxlength="19" placeholder="4567 xxxx xxxx xxxx" (input)="formatCardNumber()" />
+  <small *ngIf="commandeForm.get('numeroCarte')?.invalid && commandeForm.get('numeroCarte')?.touched" class="error">
+    Numéro de carte invalide (16 chiffres max)
+  </small>
+
+ 
+
+  <label for="cvc">Code CVC</label>
+  <input id="cvc" formControlName="cvc" maxlength="3" placeholder="1xx" pattern="[0-9]{3}" />
+  <small *ngIf="commandeForm.get('cvc')?.invalid && commandeForm.get('cvc')?.touched" class="error">
+    Code CVC invalide (3 chiffres)
+  </small>
+</div>
+
+
+  <button type="submit" >Confirmer la commande</button>
+</form>
+
+
+<footer>
+  <p>© 2025 Votre Boutique - Tous droits réservés</p>
+</footer>

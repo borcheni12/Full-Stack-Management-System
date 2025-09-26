@@ -1,0 +1,113 @@
+/* Header & Footer */
+.header, .footer {
+  background-color: #222;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* Conteneur principal */
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* Formulaire */
+.form-container {
+  background-color: #f9f9f9;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Labels */
+form label {
+  display: block;
+  margin: 12px 0 5px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Champs */
+form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: border-color 0.3s ease;
+}
+
+form input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* Bouton */
+form button {
+  background-color: #007bff;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+form button:hover {
+  background-color: #0056b3;
+}
+
+/* Message d’erreur */
+.error {
+  color: #dc3545;
+  margin-top: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Notification de succès (optionnel) */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #28a745;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+  z-index: 999;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .form-container {
+    padding: 20px;
+  }
+
+  form button {
+    font-size: 16px;
+  }
+}
+.center-link {
+  text-align: center;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.center-link a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.center-link a:hover {
+  text-decoration: underline;
+}
